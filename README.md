@@ -3,7 +3,7 @@
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-F7931E?logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
 [![Gradio](https://img.shields.io/badge/Gradio-App-FF7C00)](https://www.gradio.app/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![License: All Rights Reserved](https://img.shields.io/badge/License-All%20Rights%20Reserved-red.svg)](LICENSE)
 
 A machine-learning platform that predicts cancer type from RNA-seq gene-expression data. The project compares six classifiers using leakage-safe pipelines, selects the best model by cross-validation, and serves predictions through a Gradio web interface with confidence scores for every sample.
 
@@ -185,4 +185,6 @@ cancer-type-prediction-gene-expression/
 
 ## License
 
-This project is released under the [MIT License](LICENSE).
+Copyright (c) 2026 Maha Noor Gulzar. **All Rights Reserved.**
+
+No permission is granted to use, copy, modify, merge, publish, distribute, sublicense, or sell copies of this software or associated documentation without prior written permission from the copyright holder. Viewing this repository does not grant any license or rights. See [LICENSE](LICENSE).
