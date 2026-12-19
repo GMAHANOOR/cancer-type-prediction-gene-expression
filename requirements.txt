@@ -1,0 +1,9 @@
+gradio>=4.0
+joblib
+numpy
+pandas
+scikit-learn
+matplotlib
+seaborn
+requests
+scipy
