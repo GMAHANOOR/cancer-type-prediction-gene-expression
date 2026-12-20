@@ -3,7 +3,7 @@
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-F7931E?logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
 [![Gradio](https://img.shields.io/badge/Gradio-App-FF7C00)](https://www.gradio.app/)
-[![License: All Rights Reserved](https://img.shields.io/badge/License-All%20Rights%20Reserved-red.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 A machine-learning platform that predicts cancer type from RNA-seq gene-expression data. The project compares six classifiers using leakage-safe pipelines, selects the best model by cross-validation, and serves predictions through a Gradio web interface with confidence scores for every sample.
 
@@ -77,7 +77,7 @@ Source: Module 3 saved outputs in the notebook. Macro averaging gives every canc
 | LUAD | 1.0000 | 0.9643 | 0.9818 | 28 |
 | PRAD | 1.0000 | 1.0000 | 1.0000 | 27 |
 
-## Dataset
+## 3. Dataset
 
 **Gene Expression Cancer RNA-Seq** from the UCI Machine Learning Repository, derived from The Cancer Genome Atlas (TCGA) Pan-Cancer data.
 
@@ -92,7 +92,9 @@ Please cite the UCI Machine Learning Repository and the original TCGA Pan-Cancer
 
 > Kelly, M., Longjohn, R., & Nottingham, K. (2023). *The UCI Machine Learning Repository*. University of California, Irvine. https://archive.ics.uci.edu
 
-## Methodology
+## 4. Dataset establishment and usage
+
+### Methodology
 
 1. Loaded 20,531 gene columns for 801 samples and matched expression data to labels by sample ID.
 2. Validated format, numeric values, missing labels, duplicates, missing and infinite values.
@@ -103,7 +105,7 @@ Please cite the UCI Machine Learning Repository and the original TCGA Pan-Cancer
 7. Trained six classifiers in identical pipelines so imputation, feature selection and scaling are fitted on training data only, inside every cross-validation fold. This prevents data leakage.
 8. Evaluated with accuracy and macro precision, recall and F1 on the held-out test set, plus 5-fold cross-validation macro F1 on the training set.
 
-## Installation
+## 1. Environment
 
 ```bash
 git clone https://github.com/GMAHANOOR/cancer-type-prediction-gene-expression.git
@@ -113,7 +115,9 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-## Run in Google Colab
+## 2. Train / Test
+
+### Run in Google Colab
 
 1. Open [`notebooks/cancer_prediction.ipynb`](notebooks/cancer_prediction.ipynb) in Google Colab.
 2. Select **Runtime → Run all**.
@@ -123,7 +127,7 @@ pip install -r requirements.txt
 
 Input CSV format: one row per sample, one column per gene, first column = sample ID. A ready-to-upload example is provided at [`data/sample/example_samples.csv`](data/sample/example_samples.csv).
 
-## Run the App Locally
+### Run the App Locally
 
 The app needs the trained model bundle created by Module 4 of the notebook.
 
@@ -133,6 +137,16 @@ python app.py
 ```
 
 Keep `cancer_model_bundle.joblib` in the repository root (or in `models/`) before launching. The app reads example samples from `data/sample/example_samples.csv` automatically. Sharing `app.py` alone without the model bundle will not work.
+
+## How the App Works
+
+1. Run the notebook first (Modules 1–5) so the dataset is downloaded, the models are trained and compared, and the trained model bundle (`cancer_model_bundle.joblib`) is created.
+2. Launch the Gradio app from the final notebook cell in Colab, or locally with `python app.py` after placing the model bundle in the repository root (or `models/`).
+3. Upload a gene-expression CSV (one row per sample, one column per gene, first column = sample ID), or tick **Use the example samples** to try `data/sample/example_samples.csv`.
+4. Press **Predict cancer type**. The app reindexes the uploaded genes to the exact training gene order, fills any missing genes with training medians, and runs the selected SVM pipeline (imputation → ANOVA feature selection → scaling → classifier).
+5. Read the output: predicted cancer type (BRCA, COAD, KIRC, LUAD or PRAD), per-class probabilities and a confidence score for every sample. Low-confidence predictions are flagged for manual review, and predictions are logged to CSV.
+
+> Research and learning only — predictions must never be used for medical diagnosis.
 
 ## Project Structure
 
@@ -173,6 +187,17 @@ cancer-type-prediction-gene-expression/
 - Model explainability (for example SHAP) for selected genes
 - Deployment with Docker and a hosted demo
 
+## 5. Citation
+
+If you use this code, please cite this repository and the dataset sources below. There is no associated paper for this project.
+
+```text
+Maha Noor Gulzar (2026). Cancer Type Prediction from Gene Expression.
+GitHub: https://github.com/GMAHANOOR/cancer-type-prediction-gene-expression
+```
+
+Dataset: Kelly, M., Longjohn, R., & Nottingham, K. (2023). *The UCI Machine Learning Repository*. University of California, Irvine. https://archive.ics.uci.edu — Gene Expression Cancer RNA-Seq dataset, derived from The Cancer Genome Atlas (TCGA) Pan-Cancer data.
+
 ## Author
 
 **Maha Noor Gulzar**
@@ -185,6 +210,6 @@ cancer-type-prediction-gene-expression/
 
 ## License
 
-Copyright (c) 2026 Maha Noor Gulzar. **All Rights Reserved.**
+This project is licensed under the **MIT License** — everyone is free to use, copy, modify, merge, publish, distribute, sublicense and/or sell copies of the software, provided the copyright and permission notices are included. The software is provided "as is", without warranty of any kind. See [LICENSE](LICENSE) for the full text.
 
-No permission is granted to use, copy, modify, merge, publish, distribute, sublicense, or sell copies of this software or associated documentation without prior written permission from the copyright holder. Viewing this repository does not grant any license or rights. See [LICENSE](LICENSE).
+Copyright (c) 2026 Maha Noor Gulzar.
